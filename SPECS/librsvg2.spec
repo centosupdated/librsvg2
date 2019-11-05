@@ -11,7 +11,7 @@
 Name:           librsvg2
 Summary:        An SVG library based on cairo
 Version:        2.42.7
-Release:        2%{?dist}
+Release:        3%{?dist}
 
 License:        LGPLv2+
 URL:            https://wiki.gnome.org/Projects/LibRsvg
