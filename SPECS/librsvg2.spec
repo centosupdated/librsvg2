@@ -25,6 +25,7 @@ Patch1:         fix-cssparser-build.patch
 
 BuildRequires:  chrpath
 BuildRequires:  gcc
+BuildRequires:  git-core
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(cairo-png)
