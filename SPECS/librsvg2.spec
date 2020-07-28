@@ -11,11 +11,17 @@
 Name:           librsvg2
 Summary:        An SVG library based on cairo
 Version:        2.42.7
-Release:        3%{?dist}
+Release:        4%{?dist}
 
 License:        LGPLv2+
 URL:            https://wiki.gnome.org/Projects/LibRsvg
 Source0:        https://download.gnome.org/sources/librsvg/2.42/librsvg-%{version}.tar.xz
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1804519
+# https://gitlab.gnome.org/GNOME/librsvg/-/issues/515
+Patch0:         CVE-2019-20446.patch
+# https://github.com/servo/rust-cssparser/pull/245
+Patch1:         fix-cssparser-build.patch
 
 BuildRequires:  chrpath
 BuildRequires:  gcc
@@ -75,7 +81,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 This package provides extra utilities based on the librsvg library.
 
 %prep
-%autosetup -n librsvg-%{version} -p1
+%autosetup -n librsvg-%{version} -p1 -S git
 %if 0%{?bundled_rust_deps}
 # Use the bundled deps, and enable release debuginfo
 sed -i -e '/profile.release/a debug = true' Cargo.toml
@@ -133,6 +139,9 @@ rm -vrf %{buildroot}%{_datadir}/doc
 %{_mandir}/man1/rsvg-convert.1*
 
 %changelog
+* Wed May 13 2020 Michael Catanzaro <mcatanzaro@redhat.com> - 2.42.7-4
+- Resolves: rhbz#1804519 Add patch for CVE-2019-20446
+
 * Thu Dec 06 2018 Josh Stone <jistone@redhat.com> - 2.42.7-2
 - Rebuild with the current rust-toolset
 
